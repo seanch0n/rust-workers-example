@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rust Worker Test</title>
+  </head>
+  <body>
+    <h1>Rust + Cloudflare Workers Demo</h1>
+    <input id="textInput" type="text" placeholder="Enter text" />
+    <button id="sendButton">Send</button>
+    <div id="result" style="margin-top:1em; font-weight:bold;"></div>
+
+    <script>
+      document.getElementById("sendButton").addEventListener("click", async () => {
+        const input = document.getElementById("textInput").value.trim();
+
+        if (!input) {
+          document.getElementById("result").innerText = "Please enter some text.";
+          return;
+        }
+
+        try {
+          const response = await fetch("/process", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: input }),
+          });
+
+          if (!response.ok) {
+            const errText = await response.text();
+            document.getElementById("result").innerText =
+              "Error: " + response.status + " " + errText;
+            return;
+          }
+
+          const resultText = await response.text();
+          document.getElementById("result").innerText = "API Response: " + resultText;
+        } catch (err) {
+          document.getElementById("result").innerText = "Request failed: " + err;
+        }
+      });
+    </script>
+  </body>
+</html>

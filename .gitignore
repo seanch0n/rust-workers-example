@@ -1,0 +1,24 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# WASM / workers-rs build artifacts
+/build/
+*.wasm
+
+# Cargo files
+/Cargo.lock  # optional: include if you want deterministic builds
+
+# Cloudflare Wrangler temporary files
+/.wrangler/
+/dist/
+
+# IDEs / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

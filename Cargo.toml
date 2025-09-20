@@ -1,0 +1,20 @@
+[package]
+name = "workers_example"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Core Cloudflare workers-rs SDK
+worker = "0.6.5"
+
+# JSON handling
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Optional: logging support for debugging (logs show in wrangler dev console)
+console_error_panic_hook = "0.1"
+console_log = "0.2"
+log = "0.4"
